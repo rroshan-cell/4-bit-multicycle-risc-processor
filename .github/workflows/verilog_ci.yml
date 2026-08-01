@@ -1,0 +1,56 @@
+name: Verilog RTL Verification CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+
+jobs:
+
+  rtl-verification:
+
+    name: RTL Simulation using Icarus Verilog
+
+    runs-on: ubuntu-latest
+
+
+    steps:
+
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+
+    - name: Install Icarus Verilog
+      run: |
+        sudo apt update
+        sudo apt install -y iverilog
+
+
+    - name: Compile Processor RTL
+      run: |
+
+        mkdir -p ci_build
+
+        iverilog \
+        -g2001 \
+        -I ./rtl \
+        -o ci_build/processor_test.exe \
+        rtl/*.v \
+        tb/processor_tb.v
+
+
+    - name: Run Verification Testbench
+      run: |
+
+        vvp ci_build/processor_test.exe
+
+
+    - name: Verification Complete
+      run: |
+
+        echo "RTL verification completed successfully"
