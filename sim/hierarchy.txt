@@ -1,0 +1,21 @@
+20. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `processor'. Setting top module to processor.
+
+20.1. Analyzing design hierarchy..
+Top module:  \processor
+Used module:     \alu
+Used module:     \register_file
+Used module:     \control_unit
+Used module:     \instruction_register
+Used module:     \program_memory
+Used module:     \program_counter
+
+20.2. Analyzing design hierarchy..
+Top module:  \processor
+Used module:     \alu
+Used module:     \register_file
+Used module:     \control_unit
+Used module:     \instruction_register
+Used module:     \program_memory
+Used module:     \program_counter
+Removed 0 unused modules.

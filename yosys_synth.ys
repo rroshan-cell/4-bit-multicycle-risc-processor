@@ -1,0 +1,51 @@
+# =============================================================================
+# Project       : Industry-Grade 4-bit Processor (Module 13 - Refined Synthesis)
+# File Name     : yosys_synth.ys
+# Script Type   : Yosys Open Synthesis Engine Script
+# Standard      : IEEE 1364-2001 Verilog HDL
+# Target Module : processor (Top-Level)
+# Description   : Refined synthesis flow preserving internal processor signals
+#                 and sub-module hierarchies against Dead Code Elimination (DCE)
+#                 when top-level outputs are omitted. Compatible with Yosys 0.67.
+# =============================================================================
+
+# 1. Read RTL Input Source Files (Strict IEEE 1364-2001 Verilog HDL)
+read_verilog rtl/alu.v
+read_verilog rtl/register_file.v
+read_verilog rtl/program_counter.v
+read_verilog rtl/instruction_register.v
+read_verilog rtl/program_memory.v
+read_verilog rtl/control_unit.v
+read_verilog rtl/processor.v
+
+# 2. Check and Elaborate Top-Level Hierarchy
+hierarchy -check -top processor
+check
+
+# 3. Preserve Internal Wires and Cells against Dead Code Elimination (DCE)
+setattr -set keep 1 w:*
+setattr -set keep 1 c:*
+
+# 4. Process Conversion & RTL Validation Check
+proc
+check
+
+# 5. Logic Optimization, FSM Extraction & Memory Mapping (Hierarchy Preserved)
+opt -keepdc
+fsm
+memory
+opt -keepdc
+
+# 6. Technology Mapping & Logic Gate Cleaning
+techmap
+opt -keepdc
+opt_clean
+
+# 7. Automated Statistics & Hierarchy Logging
+tee -o sim/statistics.txt stat -top processor
+tee -o sim/hierarchy.txt hierarchy
+
+# 8. Write Output Netlists, JSON & Schematic Graph
+write_json sim/processor.json
+write_verilog -noattr sim/processor_synth.v
+show -format dot -prefix sim/processor_graph

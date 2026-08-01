@@ -1,0 +1,29 @@
+# =============================================================================
+# Git Ignore Configuration for 4-Bit Multi-Cycle RISC Processor
+# =============================================================================
+
+# Simulation Output & Executable Artifacts
+*.exe
+*.vcd
+*.vvp
+*.out
+*.log
+*.pcap
+
+# Synthesis & Visualisation Artifacts
+*.json
+*.dot
+*.png
+*.svg
+
+# Build & Tool Output Directories
+build/
+.sim/
+.cache/
+
+# Editor & IDE Settings
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
