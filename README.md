@@ -289,6 +289,7 @@ The processor design is structured to evolve across a 10-stage microarchitectura
 ## 13. Author & License
 
 **RITIK ROSHAN**
+
 FoET, UNIVERSITY OF LUCKNOW
 
 - **Design & Verification Lead**: Senior Digital Design & ASIC Verification Engineer
